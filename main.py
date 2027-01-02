@@ -9,13 +9,12 @@ import numpy as np
 
 # print(imagem.shape)
 
-cap = cv2.VideoCapture("/home/lais/Projetos/portfolio/OpenCV/objetos.avif")
+cap = cv2.VideoCapture("/home/lais/Projetos/portfolio/OpenCV/bolinhas_coloridas.mp4")
 
 while True:
     ret,frame = cap.read()
 
     if not ret:
-        print('nada')
         break;
 
     hsv = cv2.cvtColor(frame,cv2.COLOR_BGR2HSV)
@@ -26,9 +25,9 @@ while True:
 
     cv2.imshow('camera com Filtro', resultado)
 
-    cv2.imshow('Camera Original', frame)
+    # cv2.imshow('Camera Original', frame)
 
-    if cv2.waitKey(1) & 0xFF==ord('q'):
+    if cv2.waitKey(30) & 0xFF == ord('q'):
         break;
 
 cap.release()
