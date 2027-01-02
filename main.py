@@ -17,15 +17,19 @@ while True:
     if not ret:
         break;
 
-    hsv = cv2.cvtColor(frame,cv2.COLOR_BGR2HSV)
+    # 1. Suaviza ruídos e reflexos bruscos antes de converter
+    blur = cv2.GaussianBlur(frame, (11, 11), 0)
+
+
+    hsv = cv2.cvtColor(blur,cv2.COLOR_BGR2HSV)
     vermelho_escuro = np.array([165,50,50])
-    vermelho_claro = np.array([179,255,255])
+    vermelho_claro = np.array([180,255,255])
     mascara = cv2.inRange(hsv,vermelho_escuro,vermelho_claro)
-    resultado = cv2.bitwise_and(frame,frame,mask=mascara)
+    resultado = cv2.bitwise_and(frame,blur,mask=mascara)
 
     cv2.imshow('camera com Filtro', resultado)
 
-    # cv2.imshow('Camera Original', frame)
+    cv2.imshow('Camera Original', frame)
 
     if cv2.waitKey(30) & 0xFF == ord('q'):
         break;
